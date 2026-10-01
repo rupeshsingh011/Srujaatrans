@@ -18,6 +18,17 @@ const Reviews = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Preload all review images in the background so they appear instantly
+  // when the carousel rotates to them, rather than fetching on-demand.
+  useEffect(() => {
+    reviewsData.forEach((review) => {
+      if (review.image) {
+        const img = new Image();
+        img.src = review.image;
+      }
+    });
+  }, [reviewsData]);
+
   // Auto-play functionality
   useEffect(() => {
     if (reviewsData.length <= 1) return;
@@ -59,10 +70,12 @@ const Reviews = () => {
             
             <div className="testimonial-author">
               <div className="author-image-container">
-                {currentReview.image ? (
-                  <img src={currentReview.image} alt={currentReview.name} />
-                ) : (
-                  <div className="placeholder-avatar">{currentReview.name.charAt(0)}</div>
+                {currentReview.image && (
+                  <img 
+                    key={currentReview.id}
+                    src={currentReview.image} 
+                    alt={currentReview.name || 'Author'}
+                  />
                 )}
               </div>
               <div className="author-details">
