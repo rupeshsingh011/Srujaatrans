@@ -31,7 +31,7 @@ const FaqSection = () => {
   ];
 
   return (
-    <section className="faq-section">
+    <section className="faq-section" id="faq">
       <div className="container faq-container">
         <div className="faq-left">
           <div className="section-title">

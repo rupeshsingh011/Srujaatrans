@@ -9,6 +9,7 @@ const Contact = require('./models/Contact');
 
 const authRoutes = require('./routes/auth');
 const uploadRoutes = require('./routes/upload');
+const documentsRoutes = require('./routes/documents');
 const siteContentRoutes = require('./routes/siteContent');
 const makeListRouter = require('./routes/makeListRouter');
 const Review = require('./models/Review');
@@ -122,6 +123,7 @@ app.post('/api/contact', async (req, res) => {
 
 app.use('/api/admin', authRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/documents', documentsRoutes);
 app.use('/api/site-content', siteContentRoutes);
 app.use('/api/reviews', makeListRouter(Review));
 app.use('/api/work-items', makeListRouter(WorkItem));

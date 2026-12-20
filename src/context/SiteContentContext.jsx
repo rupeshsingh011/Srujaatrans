@@ -1,13 +1,15 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { resources as i18nFallback } from '../i18n';
 
 const SiteContentContext = createContext(null);
 
 const EMPTY_LISTS = { reviews: [], workItems: [], certifications: [], skills: [] };
+const SYNC_CHANNEL = 'srujaatrans-content-sync';
+const SYNC_STORAGE_KEY = 'srujaatrans_content_updated_at';
 
 async function fetchJson(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Request failed: ${url}`);
   return res.json();
 }
@@ -17,9 +19,23 @@ export function SiteContentProvider({ children }) {
   const [lists, setLists] = useState(EMPTY_LISTS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const channelRef = useRef(null);
 
-  const loadAll = useCallback(async () => {
-    setLoading(true);
+  const broadcastContentUpdate = useCallback(() => {
+    try {
+      channelRef.current?.postMessage({ type: 'content-updated', at: Date.now() });
+    } catch {
+      // ignore BroadcastChannel errors
+    }
+    try {
+      localStorage.setItem(SYNC_STORAGE_KEY, String(Date.now()));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const loadAll = useCallback(async ({ silent = false, broadcast = false } = {}) => {
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const [siteContent, reviews, workItems, certifications, skills] = await Promise.all([
@@ -31,25 +47,71 @@ export function SiteContentProvider({ children }) {
       ]);
       setTextContent(siteContent);
       setLists({ reviews, workItems, certifications, skills });
+      if (broadcast) broadcastContentUpdate();
     } catch (err) {
       // API unreachable or DB not yet seeded — the app still renders using
       // the bundled i18n text; list sections will simply appear empty.
       console.warn('Falling back to bundled content:', err.message);
-      setTextContent(null);
-      setLists(EMPTY_LISTS);
+      if (!silent) {
+        setTextContent(null);
+        setLists(EMPTY_LISTS);
+      }
       setError(err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
-  }, []);
+  }, [broadcastContentUpdate]);
+
+  const reload = useCallback(() => loadAll({ silent: true, broadcast: true }), [loadAll]);
 
   useEffect(() => {
     loadAll();
   }, [loadAll]);
 
+  useEffect(() => {
+    let channel = null;
+    try {
+      if ('BroadcastChannel' in window) {
+        channel = new BroadcastChannel(SYNC_CHANNEL);
+        channelRef.current = channel;
+        channel.onmessage = () => {
+          loadAll({ silent: true });
+        };
+      }
+    } catch {
+      // ignore BroadcastChannel errors
+    }
+
+    const handleStorage = (event) => {
+      if (event.key === SYNC_STORAGE_KEY) {
+        loadAll({ silent: true });
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        !window.location.pathname.startsWith('/admin')
+      ) {
+        loadAll({ silent: true });
+      }
+    };
+
+    window.addEventListener('storage', handleStorage);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      if (channel) {
+        channel.close();
+        if (channelRef.current === channel) channelRef.current = null;
+      }
+      window.removeEventListener('storage', handleStorage);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [loadAll]);
+
   const value = useMemo(
-    () => ({ textContent, lists, loading, error, reload: loadAll }),
-    [textContent, lists, loading, error, loadAll]
+    () => ({ textContent, lists, loading, error, reload }),
+    [textContent, lists, loading, error, reload]
   );
 
   return <SiteContentContext.Provider value={value}>{children}</SiteContentContext.Provider>;

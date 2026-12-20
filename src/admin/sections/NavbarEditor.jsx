@@ -11,6 +11,9 @@ const fields = [
   { key: 'reviews', label: 'Reviews' },
   { key: 'contact', label: 'Contact button label' },
   { key: 'payment', label: 'Payment link label' },
+  { key: 'insights', label: 'Insights dropdown label' },
+  { key: 'certifications', label: 'Certifications link label' },
+  { key: 'faq', label: 'FAQ link label' },
 ];
 
 export default function NavbarEditor() {

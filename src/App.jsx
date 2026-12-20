@@ -24,6 +24,7 @@ import ReviewsEditor from './admin/sections/ReviewsEditor.jsx';
 import FaqEditor from './admin/sections/FaqEditor.jsx';
 import FooterEditor from './admin/sections/FooterEditor.jsx';
 import NavbarEditor from './admin/sections/NavbarEditor.jsx';
+import ResumeCvEditor from './admin/sections/ResumeCvEditor.jsx';
 import PaymentEditor from './admin/sections/PaymentEditor.jsx';
 
 function PublicLayout({ children }) {
@@ -67,6 +68,7 @@ function App() {
             <Route path="faq" element={<FaqEditor />} />
             <Route path="footer" element={<FooterEditor />} />
             <Route path="navbar" element={<NavbarEditor />} />
+            <Route path="resume-cv" element={<ResumeCvEditor />} />
             <Route path="payment" element={<PaymentEditor />} />
           </Route>
         </Routes>

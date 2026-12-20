@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
@@ -11,7 +11,13 @@ const Navbar = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [isInsightsOpen, setIsInsightsOpen] = useState(false);
+  const [isInsightsHovered, setIsInsightsHovered] = useState(false);
+  const [isMobileInsightsOpen, setIsMobileInsightsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const insightsRef = useRef(null);
+
+  const showInsightsMenu = isInsightsOpen || isInsightsHovered;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +31,51 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (insightsRef.current && !insightsRef.current.contains(event.target)) {
+        setIsInsightsOpen(false);
+        setIsInsightsHovered(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsInsightsOpen(false);
+        setIsInsightsHovered(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    setIsInsightsOpen(false);
+    setIsInsightsHovered(false);
+    setIsMobileInsightsOpen(false);
+    setIsOpen(false);
+  }, [location.pathname, location.hash]);
+
+  const handleInsightsClick = () => {
+    setIsLangOpen(false);
+    if (isInsightsOpen) {
+      setIsInsightsOpen(false);
+      setIsInsightsHovered(false);
+    } else {
+      setIsInsightsOpen(true);
+    }
+  };
+
+  const closeInsights = () => {
+    setIsInsightsOpen(false);
+    setIsInsightsHovered(false);
+  };
 
   const isContactPage = location.pathname === '/contact-us';
 
@@ -40,15 +91,52 @@ const Navbar = () => {
           <a href="/#services">{t('nav.services')}</a>
           <a href="/#experience">{t('nav.experience')}</a>
           <a href="/#skills">{t('nav.skills')}</a>
-          <a href="/#reviews">{t('nav.reviews')}</a>
           <Link to="/payment-methods">{t('nav.payment')}</Link>
+          <div
+            className={`nav-dropdown ${showInsightsMenu ? 'open' : ''}`}
+            ref={insightsRef}
+            onMouseEnter={() => setIsInsightsHovered(true)}
+            onMouseLeave={() => setIsInsightsHovered(false)}
+          >
+            <button
+              type="button"
+              className="nav-dropdown-trigger"
+              aria-haspopup="menu"
+              aria-expanded={showInsightsMenu}
+              onClick={handleInsightsClick}
+            >
+              <span>{t('nav.insights')}</span>
+              <ChevronDown
+                size={15}
+                strokeWidth={2.25}
+                className={`nav-chevron ${showInsightsMenu ? 'open' : ''}`}
+              />
+            </button>
+            {showInsightsMenu && (
+              <div className="nav-dropdown-menu" role="menu">
+                <a href="/#certifications" role="menuitem" onClick={closeInsights}>
+                  {t('nav.certifications')}
+                </a>
+                <a href="/#reviews" role="menuitem" onClick={closeInsights}>
+                  {t('nav.reviews')}
+                </a>
+                <a href="/#faq" role="menuitem" onClick={closeInsights}>
+                  {t('nav.faq')}
+                </a>
+              </div>
+            )}
+          </div>
         </nav>
         <div className="nav-right">
           <Link to="/contact-us" className="btn-primary desktop-only">{t('nav.contact')}</Link>
           <div className="lang-switcher-container">
             <button
               className="lang-switcher-btn"
-              onClick={() => setIsLangOpen(!isLangOpen)}
+              onClick={() => {
+                setIsInsightsOpen(false);
+                setIsInsightsHovered(false);
+                setIsLangOpen(!isLangOpen);
+              }}
             >
               <img
                 src={`/${i18n.language?.startsWith('mr') || i18n.language?.startsWith('hi') ? 'in' : i18n.language?.startsWith('de') ? 'ger' : 'us'}.png`}
@@ -112,8 +200,44 @@ const Navbar = () => {
             <a href="/#services" onClick={() => setIsOpen(false)}>{t('nav.services')}</a>
             <a href="/#experience" onClick={() => setIsOpen(false)}>{t('nav.experience')}</a>
             <a href="/#skills" onClick={() => setIsOpen(false)}>{t('nav.skills')}</a>
-            <a href="/#reviews" onClick={() => setIsOpen(false)}>{t('nav.reviews')}</a>
             <Link to="/payment-methods" onClick={() => setIsOpen(false)}>{t('nav.payment')}</Link>
+            <div className="mobile-dropdown">
+              <button
+                type="button"
+                className="mobile-dropdown-trigger"
+                aria-expanded={isMobileInsightsOpen}
+                onClick={() => setIsMobileInsightsOpen(!isMobileInsightsOpen)}
+              >
+                <span>{t('nav.insights')}</span>
+                <ChevronDown
+                  size={18}
+                  strokeWidth={2.25}
+                  className={`nav-chevron ${isMobileInsightsOpen ? 'open' : ''}`}
+                />
+              </button>
+              {isMobileInsightsOpen && (
+                <div className="mobile-dropdown-menu">
+                  <a
+                    href="/#certifications"
+                    onClick={() => { setIsOpen(false); setIsMobileInsightsOpen(false); }}
+                  >
+                    {t('nav.certifications')}
+                  </a>
+                  <a
+                    href="/#reviews"
+                    onClick={() => { setIsOpen(false); setIsMobileInsightsOpen(false); }}
+                  >
+                    {t('nav.reviews')}
+                  </a>
+                  <a
+                    href="/#faq"
+                    onClick={() => { setIsOpen(false); setIsMobileInsightsOpen(false); }}
+                  >
+                    {t('nav.faq')}
+                  </a>
+                </div>
+              )}
+            </div>
             <Link to="/contact-us" onClick={() => setIsOpen(false)} className="mobile-contact-btn">{t('nav.contact')}</Link>
           </div>
         </div>

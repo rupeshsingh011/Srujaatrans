@@ -61,7 +61,10 @@ export const resources = {
         skills: "My Tools",
         reviews: "Reviews",
         contact: "Contact Me",
-        payment: "Payment"
+        payment: "Payment",
+        insights: "Insights",
+        certifications: "Certifications",
+        faq: "FAQ"
       },
       hero: {
         name: "Hi, I'm Mugdha ( Srujaa )",
@@ -326,7 +329,10 @@ export const resources = {
         skills: "माझी साधने",
         reviews: "पुनरावलोकने",
         contact: "संपर्क करा",
-        payment: "पेमेंट"
+        payment: "पेमेंट",
+        insights: "माहिती",
+        certifications: "प्रमाणपत्रे",
+        faq: "सामान्य प्रश्न"
       },
       hero: {
         name: "नमस्कार, मी मुग्धा ( Srujaa )",
@@ -589,7 +595,10 @@ export const resources = {
         skills: "मेरे उपकरण",
         reviews: "समीक्षा",
         contact: "संपर्क करें",
-        payment: "भुगतान"
+        payment: "भुगतान",
+        insights: "जानकारी",
+        certifications: "प्रमाणपत्र",
+        faq: "सामान्य प्रश्न"
       },
       hero: {
         name: "नमस्ते, मैं मुग्धा ( Srujaa )",
@@ -852,7 +861,10 @@ export const resources = {
         skills: "Meine Werkzeuge",
         reviews: "Bewertungen",
         contact: "Kontakt",
-        payment: "Zahlung"
+        payment: "Zahlung",
+        insights: "Einblicke",
+        certifications: "Zertifizierungen",
+        faq: "FAQ"
       },
       hero: {
         name: "Hi, I'm Mugdha",
