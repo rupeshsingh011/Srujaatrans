@@ -43,6 +43,11 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-main);
   background-color: var(--bg-color);
@@ -324,6 +329,10 @@ img.active,
 
   h4 {
     font-size: 1.55rem;
+  }
+
+  p {
+    font-size: 0.96rem;
   }
 
   .section {

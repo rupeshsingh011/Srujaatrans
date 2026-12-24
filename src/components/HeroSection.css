@@ -8,12 +8,10 @@
 }
 
 .hero-section {
-  padding: 40px 0 60px;
-  /* Reduced top and bottom padding */
+  padding: 40px 0 24px;
   margin-top: 92px;
-  /* Added back margin-top for fixed navbar if needed, or adjust padding */
   background-color: var(--bg-light);
-  min-height: 100vh;
+  min-height: auto;
   position: relative;
   overflow-x: hidden;
   overflow-y: visible;
@@ -441,16 +439,56 @@
 }
 
 /* Responsive adjustments */
+@media (max-width: 1360px) {
+  .hero-content {
+    margin-left: 0;
+    margin-top: -40px;
+  }
+
+  .hero-image-container {
+    margin-right: -140px;
+    margin-top: -40px;
+    max-width: 780px;
+    height: 600px;
+  }
+
+  .experience-badge {
+    right: 520px;
+    bottom: 60px;
+  }
+}
+
 @media (max-width: 1200px) {
+  .hero-title {
+    font-size: 3.8rem;
+  }
+
+  .hero-image-container {
+    margin-right: -80px;
+    max-width: 680px;
+    height: 540px;
+  }
+
+  .experience-badge {
+    right: 420px;
+    bottom: 50px;
+  }
+
   .info-cards-container {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 1024px) {
+  .hero-section {
+    min-height: auto;
+    padding: 36px 0 40px;
+  }
+
   .hero-container {
     flex-direction: column;
     text-align: center;
+    gap: 32px;
   }
 
   .hero-content {
@@ -458,57 +496,191 @@
     flex-direction: column;
     align-items: center;
     margin-left: 0;
+    margin-top: 0;
+    max-width: 640px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .hero-image-container {
-    margin-left: 0;
-    transform: skewX(0deg) rotate(0deg);
-    border-left: none;
-    border-bottom: none;
+    margin: 20px auto 0;
+    transform: none;
+    border: none;
     padding: 0;
-    border-radius: 40px;
-    margin-top: 40px;
+    border-radius: 36px;
+    max-width: 520px;
+    height: 460px;
   }
 
   .hero-image-inner {
-    border-radius: 40px;
+    border-radius: 36px;
   }
 
   .image-placeholder {
     transform: none;
     width: 100%;
     height: 100%;
+    top: 0;
+    left: 0;
   }
 
   .experience-badge {
-    bottom: -20px;
+    bottom: -18px;
     right: 20px;
     transform: none;
-    /* remove un-transform since container is not transformed */
+    width: 98px;
+    height: 98px;
   }
 
   .stats-banner {
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 24px;
     justify-content: center;
+    margin-left: 24px;
+    margin-right: 24px;
   }
 
   .stat-item {
-    width: 40%;
+    flex: 1 1 40%;
+    min-width: 200px;
+  }
+
+  .stat-item:not(:last-child)::after {
+    display: none;
   }
 }
 
 @media (max-width: 768px) {
+  .hero-section {
+    margin-top: 78px;
+    padding: 32px 0 36px;
+  }
+
   .hero-title {
-    font-size: 3rem;
+    font-size: 2.85rem;
+  }
+
+  .hero-tagline {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+
+  .hero-description {
+    font-size: 0.98rem;
+    margin-bottom: 28px;
+  }
+
+  .hero-image-container {
+    max-width: 440px;
+    height: 390px;
+    border-radius: 28px;
+  }
+
+  .hero-image-inner {
+    border-radius: 28px;
   }
 
   .info-cards-container {
     grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  .stats-banner {
+    padding: 20px 24px;
+    margin-left: 20px;
+    margin-right: 20px;
   }
 
   .stat-item {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    margin-top: 69px;
+    padding: 24px 0 32px;
+  }
+
+  .hero-container {
+    padding: 0 18px;
+  }
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+
+  .hero-tagline {
+    font-size: 22px;
+  }
+
+  .hero-description {
+    font-size: 0.92rem;
+  }
+
+  .hero-actions {
     width: 100%;
-    justify-content: center;
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-image-container {
+    height: 320px;
+    border-radius: 24px;
+  }
+
+  .hero-image-inner {
+    border-radius: 24px;
+  }
+
+  .experience-badge {
+    width: 84px;
+    height: 84px;
+    right: 12px;
+    bottom: -16px;
+  }
+
+  .exp-number {
+    font-size: 1.45rem;
+  }
+
+  .exp-text {
+    font-size: 0.68rem;
+  }
+
+  .info-card {
+    padding: 18px;
+  }
+
+  .stats-banner {
+    padding: 18px;
+    margin-left: 16px;
+    margin-right: 16px;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 1.95rem;
+  }
+
+  .hero-image-container {
+    height: 270px;
+  }
+
+  .stat-icon {
+    padding: 12px;
+  }
+
+  .stat-info h4 {
+    font-size: 1.1rem;
   }
 }

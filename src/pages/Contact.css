@@ -1,10 +1,11 @@
 .contact-page-main {
-  margin-top: 80px;
-  height: calc(100vh - 80px);
+  margin-top: 91px;
+  min-height: calc(100vh - 91px);
+  padding: 48px 0 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .contact-page-section {
@@ -149,14 +150,27 @@
 }
 
 @media (max-width: 991px) {
+  .contact-page-main {
+    margin-top: 79px;
+    min-height: auto;
+    padding: 40px 0 60px;
+  }
+
   .contact-page-container {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 }
 
 @media (max-width: 768px) {
   .contact-outer {
-    padding: 30px;
+    padding: 26px 20px;
+    border-radius: var(--radius-lg);
+  }
+
+  .contact-data {
+    font-size: 1.1rem;
+    word-break: break-word;
   }
 
   .form {
@@ -171,6 +185,41 @@
   .form-submit,
   .form-status {
     grid-column: span 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-page-main {
+    margin-top: 69px;
+    padding: 28px 0 48px;
+  }
+
+  .contact-outer {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+  }
+
+  .country-code-field {
+    width: 96px;
+  }
+
+  .text-field {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .contact-page-main {
+    margin-top: 59px;
+  }
+
+  .phone-field-group {
+    flex-direction: column;
+  }
+
+  .country-code-field {
+    width: 100%;
   }
 }
 

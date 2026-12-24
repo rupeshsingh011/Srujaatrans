@@ -883,4 +883,126 @@
   .admin-terms-item-title {
     white-space: normal;
   }
+
+  .admin-terms-replace-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-list-item {
+    flex-direction: column;
+  }
+
+  .admin-list-item-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .admin-toolbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .admin-lang-tabs {
+    flex-wrap: wrap;
+  }
+
+  .admin-doc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    padding: 1rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .admin-sidebar-header {
+    margin-bottom: 0.85rem;
+  }
+
+  .admin-sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .admin-nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.86rem;
+  }
+
+  .admin-sidebar-footer {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .admin-view-site-link {
+    margin-bottom: 0;
+  }
+
+  .admin-sidebar-footer .admin-btn-block {
+    width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .admin-main-header {
+    height: auto;
+    padding: 0.85rem 1rem;
+  }
+
+  .admin-main {
+    padding: 1rem;
+  }
+
+  .admin-main h1 {
+    font-size: 1.45rem;
+  }
+
+  .admin-card {
+    padding: 1rem;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-login-page {
+    padding: 1rem;
+  }
+
+  .admin-login-card {
+    padding: 2rem 1.35rem;
+  }
+
+  .admin-terms-top-actions {
+    width: 100%;
+  }
+
+  .admin-terms-top-actions .admin-btn {
+    flex: 1 1 140px;
+  }
 }

@@ -1,5 +1,5 @@
 .policy-page {
-  padding-top: 90px;
+  padding-top: 91px;
   min-height: 100vh;
   background: #ffffff;
 }
@@ -172,14 +172,16 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991px) {
   .policy-page {
-    padding-top: 72px;
+    padding-top: 79px;
   }
+}
 
+@media (max-width: 768px) {
   .policy-hero {
-    min-height: 300px;
-    padding: 52px 5vw;
+    min-height: 290px;
+    padding: 48px 5vw;
     background-position: 70% center;
   }
 
@@ -193,5 +195,47 @@
 
   .policy-section h2 {
     font-size: 1.25rem;
+    word-break: break-word;
+  }
+
+  .policy-section p,
+  .policy-list li,
+  .policy-alpha-list li {
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 480px) {
+  .policy-page {
+    padding-top: 69px;
+  }
+
+  .policy-hero {
+    min-height: 250px;
+    padding: 36px 5vw;
+  }
+
+  .policy-hero-title {
+    font-size: 1.9rem;
+  }
+
+  .policy-hero-subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 20px;
+  }
+
+  .policy-hero-badge {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+  }
+
+  .policy-callout {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 375px) {
+  .policy-page {
+    padding-top: 59px;
   }
 }

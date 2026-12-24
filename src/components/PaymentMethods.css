@@ -1,5 +1,5 @@
 .pm-page {
-  padding-top: 80px;
+  padding-top: 91px;
   /* Account for navbar */
   background-color: var(--bg-color);
   min-height: 100vh;
@@ -440,21 +440,45 @@
   }
 }
 
+@media (max-width: 991px) {
+  .pm-page {
+    padding-top: 79px;
+  }
+}
+
 @media (max-width: 768px) {
   .pm-hero {
-    padding: 60px 20px 40px;
+    padding: 48px 20px 36px;
   }
 
   .pm-hero-title {
     font-size: 2.2rem;
   }
 
-  .pm-main-content {
-    padding: 40px 20px 80px;
+  .pm-hero-subtitle {
+    font-size: 1rem;
   }
 
-  .pm-panel {
+  .pm-main-content {
+    padding: 36px 20px 64px;
+  }
+
+  .pm-panel,
+  .pm-bank-wrapper .pm-panel {
     padding: 20px;
+  }
+
+  .pm-panel-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .pm-panel-icon {
+    padding: 0 16px;
+  }
+
+  .pm-panel-title {
+    font-size: 1.35rem;
   }
 
   .pm-bank-grid {
@@ -468,11 +492,44 @@
 }
 
 @media (max-width: 480px) {
+  .pm-page {
+    padding-top: 69px;
+  }
+
   .pm-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pm-card {
+    padding: 24px 18px;
   }
 
   .pm-hero-title {
     font-size: 1.8rem;
+  }
+
+  .pm-info-value {
+    font-size: 0.98rem;
+  }
+
+  .pm-summary-row {
+    font-size: 0.92rem;
+    gap: 10px;
+  }
+
+  .pm-cta-btn {
+    padding: 14px 18px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .pm-page {
+    padding-top: 59px;
+  }
+
+  .pm-main-content {
+    padding: 28px 14px 56px;
   }
 }

@@ -198,30 +198,47 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+  .testimonials-section {
+    padding: 56px 0;
+  }
+
   .testimonials-header h2 {
     font-size: 2rem;
   }
 
+  .testimonials-subtitle {
+    font-size: 0.98rem;
+  }
+
   .testimonial-card {
-    padding: 40px 30px;
+    padding: 36px 28px;
   }
 
   .testimonial-text {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 }
 
 @media (max-width: 480px) {
+  .testimonials-section {
+    padding: 44px 0;
+  }
+
   .testimonials-header h2 {
     font-size: 1.75rem;
   }
 
   .testimonial-card {
-    padding: 30px 20px;
+    padding: 28px 18px;
   }
 
   .testimonial-text {
-    font-size: 1rem;
+    font-size: 0.96rem;
+  }
+
+  .author-image-container {
+    width: 52px;
+    height: 52px;
   }
 
   .testimonial-author {

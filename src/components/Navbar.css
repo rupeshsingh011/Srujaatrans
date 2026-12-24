@@ -273,7 +273,27 @@
   transform: rotate(-45deg);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
+  .center-nav {
+    gap: 18px;
+  }
+
+  .center-nav a,
+  .nav-dropdown-trigger {
+    font-size: 0.95rem;
+  }
+
+  .logo {
+    margin-left: 0;
+    height: 70px;
+  }
+
+  .nav-right {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 991px) {
   .desktop-only {
     display: none;
   }
@@ -284,6 +304,7 @@
 
   .logo {
     margin-left: 0;
+    height: 68px;
   }
 }
 
@@ -292,9 +313,12 @@
   top: 100%;
   left: 0;
   width: 100%;
+  max-height: calc(100vh - 70px);
+  overflow-y: auto;
   background: #fff;
-  padding: 20px;
+  padding: 20px 5vw 28px;
   border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
 }
 
 .nav-links {
@@ -460,32 +484,46 @@
 
 @media (max-width: 480px) {
   .logo {
-    height: 60px;
+    height: 58px;
   }
 
   .nav-wrap {
-    padding: 0 10px;
+    padding: 0 12px;
+  }
+
+  .nav-right {
+    gap: 8px;
   }
 
   .lang-switcher-btn {
     padding: 6px 10px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  .whatsapp-icon svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
 @media (max-width: 375px) {
   .logo {
-    height: 50px;
+    height: 48px;
   }
 
   .lang-switcher-btn {
     padding: 5px 8px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    gap: 5px;
   }
 }
 
 @media (max-width: 320px) {
   .logo {
     height: 40px;
+  }
+
+  .nav-right {
+    gap: 6px;
   }
 }

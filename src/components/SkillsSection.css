@@ -186,15 +186,54 @@
   }
 
   .skills-section {
-    padding: 60px 0;
+    padding: 52px 0;
     margin: 0;
     border-radius: 0;
+  }
+
+  .segue-heading {
+    font-size: 2.3rem;
+  }
+
+  .skills-subtitle {
+    font-size: 0.98rem;
+    padding: 0 12px;
+  }
+
+  .marquee-container::before,
+  .marquee-container::after {
+    width: 50px;
   }
 }
 
 @media (max-width: 480px) {
   .skills-section {
     padding: 40px 0;
+  }
+
+  .segue-heading {
+    font-size: 1.85rem;
+  }
+
+  .marquee-track {
+    gap: 16px;
+  }
+
+  .marquee-container::before,
+  .marquee-container::after {
+    width: 32px;
+  }
+
+  .skill-card-rect {
+    width: 145px;
+    height: 135px;
+    padding: 16px;
+  }
+
+  .skill-icon-rect {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 10px;
   }
 
   .skill-card-lg {
@@ -208,7 +247,11 @@
 
 @media (max-width: 375px) {
   .skills-section {
-    padding: 30px 0;
+    padding: 32px 0;
+  }
+
+  .segue-heading {
+    font-size: 1.6rem;
   }
 
   .skill-percent {
@@ -216,7 +259,7 @@
   }
 
   .skill-name {
-    font-size: 1.1rem;
+    font-size: 1.02rem;
   }
 
   .skill-icon-lg {

@@ -223,13 +223,42 @@
 }
 
 @media (max-width: 768px) {
-  .about-bento-section { padding: 60px 0; }
+  .about-bento-section { padding: 48px 0; }
   .bento-grid {
     grid-template-columns: 1fr;
   }
   .bento-item {
     grid-column: span 1 !important;
+    padding: 20px;
+    border-radius: 18px;
   }
-  .bento-hero { padding: 30px 20px; }
+  .bento-hero { padding: 28px 20px; }
+  .bento-subtitle { font-size: 1.25rem; }
+  .bento-intro { font-size: 1rem; }
   .stat-number { font-size: 2.5rem; }
+}
+
+@media (max-width: 480px) {
+  .horizontal-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .bento-subtitle {
+    font-size: 1.12rem;
+  }
+
+  .bento-intro {
+    font-size: 0.94rem;
+  }
+
+  .stat-number {
+    font-size: 2.2rem;
+  }
+
+  .stat-label {
+    font-size: 1rem;
+  }
 }

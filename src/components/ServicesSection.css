@@ -118,27 +118,32 @@
 }
 
 @media (max-width: 1024px) {
+  .services-section {
+    background-attachment: scroll;
+  }
+
   .service-glass-card {
-    width: calc(33.333% - 20px);
+    width: calc(33.333% - 14px);
   }
 }
 
 @media (max-width: 768px) {
   .service-glass-card {
-    width: calc(50% - 15px);
-    padding: 30px 15px;
+    width: calc(50% - 10px);
+    padding: 24px 14px;
   }
-  
+
   .services-section {
-    padding: 60px 0;
+    padding: 52px 0;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .service-glass-card {
     width: 100%;
+    padding: 24px 18px;
   }
-  
+
   .services-section {
     padding: 40px 0;
   }

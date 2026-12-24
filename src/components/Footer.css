@@ -161,43 +161,103 @@
 
 
 @media (max-width: 991px) {
-  .footer-left-col {
+  .footer-container {
+    padding: 0 5vw;
+  }
+
+  .footer-left-col,
+  .footer-lang-de .footer-left-col {
+    flex: 1 1 100%;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .footer-text-wrap {
+    gap: 32px;
+  }
+
+  .footer-right-cols {
+    gap: 40px;
   }
 }
 
 @media (max-width: 768px) {
+  .footer {
+    padding: 44px 0 24px;
+  }
+
   .footer-main {
     flex-direction: column;
+    margin-bottom: 36px;
+    gap: 32px;
+  }
+
+  .footer-head-text {
+    font-size: 1.2rem;
   }
 
   .footer-right-cols {
     flex-direction: column;
-    gap: 30px;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .footer-nav-title {
+    margin-bottom: 14px;
   }
 
   .footer-payment-icons {
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 5px;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 4px;
   }
 
   .footer-payment-icons img,
   .footer-payment-icons .bank-icon {
-    height: 22px;
-  }
-
-  .footer-payment-icons img.payoneer-icon {
     height: 24px;
   }
 
+  .footer-payment-icons img.payoneer-icon {
+    height: 26px;
+  }
+
   .footer-payment-icons img.hdfc-icon {
-    height: 18px;
+    height: 20px;
   }
 
   .footer-payment-icons img.deutsche-icon {
     height: 40px;
+  }
+
+  .copyright-main {
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  .copyright-subtext {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-logo img {
+    max-width: 170px;
+  }
+
+  .footer-head-text {
+    font-size: 1.05rem;
+  }
+
+  .footer-text-wrap {
+    gap: 24px;
+  }
+
+  .copyright-main {
+    font-size: 0.82rem;
+  }
+
+  .copyright-subtext {
+    font-size: 0.78rem;
   }
 }
 
