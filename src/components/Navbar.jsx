@@ -82,11 +82,19 @@ const Navbar = () => {
   return (
     <header className={`navbar ${isContactPage ? 'navbar-solid' : ''} ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container nav-wrap">
-        <Link to="/" className="brand">
-          <img src="/logo.png" alt="Logo" className="logo" />
+        <Link
+          to="/"
+          className="brand"
+          aria-label="Go to home"
+          onClick={() => {
+            if (location.pathname === '/') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+        >
+          <img src="/Srujaalogo.png" alt="Logo" className="logo" />
         </Link>
         <nav className="center-nav desktop-only">
-          <Link to="/">{t('nav.home')}</Link>
           <a href="/#about">{t('nav.about')}</a>
           <a href="/#services">{t('nav.services')}</a>
           <a href="/#experience">{t('nav.experience')}</a>
@@ -195,7 +203,6 @@ const Navbar = () => {
       {isOpen && (
         <div className="nav-menu">
           <div className="nav-links">
-            <Link to="/" onClick={() => setIsOpen(false)}>{t('nav.home')}</Link>
             <a href="/#about" onClick={() => setIsOpen(false)}>{t('nav.about')}</a>
             <a href="/#services" onClick={() => setIsOpen(false)}>{t('nav.services')}</a>
             <a href="/#experience" onClick={() => setIsOpen(false)}>{t('nav.experience')}</a>

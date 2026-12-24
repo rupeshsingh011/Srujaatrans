@@ -5,6 +5,8 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Contact from './pages/Contact';
+import Termcondition from './components/Termcondition';
+import Policy from './components/Policy';
 import PaymentMethods from './components/PaymentMethods';
 
 import { AdminAuthProvider } from './context/AdminAuthContext.jsx';
@@ -25,6 +27,7 @@ import FaqEditor from './admin/sections/FaqEditor.jsx';
 import FooterEditor from './admin/sections/FooterEditor.jsx';
 import NavbarEditor from './admin/sections/NavbarEditor.jsx';
 import ResumeCvEditor from './admin/sections/ResumeCvEditor.jsx';
+import TermsEditor from './admin/sections/TermsEditor.jsx';
 import PaymentEditor from './admin/sections/PaymentEditor.jsx';
 
 function PublicLayout({ children }) {
@@ -44,6 +47,8 @@ function App() {
         <Routes>
           <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
           <Route path="/contact-us" element={<PublicLayout><Contact /></PublicLayout>} />
+          <Route path="/terms-conditions" element={<PublicLayout><Termcondition /></PublicLayout>} />
+          <Route path="/privacy-policy" element={<PublicLayout><Policy /></PublicLayout>} />
           <Route path="/payment-methods" element={<PublicLayout><PaymentMethods /></PublicLayout>} />
 
           <Route path="/admin/login" element={<AdminLogin />} />
@@ -69,6 +74,7 @@ function App() {
             <Route path="footer" element={<FooterEditor />} />
             <Route path="navbar" element={<NavbarEditor />} />
             <Route path="resume-cv" element={<ResumeCvEditor />} />
+            <Route path="terms" element={<TermsEditor />} />
             <Route path="payment" element={<PaymentEditor />} />
           </Route>
         </Routes>

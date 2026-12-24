@@ -5,9 +5,7 @@ import { useContent, useSiteContent } from '../context/SiteContentContext.jsx';
 import './HeroSection.css';
 
 const DEFAULT_RESUME_URL = '/CV_Mugdha%20Ghate_V28.pdf';
-const DEFAULT_RESUME_NAME = 'CV_Mugdha Ghate_V28.pdf';
 const DEFAULT_BLANK_CV_URL = '/CV_Mugdha%20Ghate_V28_BCV.pdf';
-const DEFAULT_BLANK_CV_NAME = 'CV_Mugdha Ghate_V28_BCV.pdf';
 
 const HeroSection = () => {
   const t = useContent();
@@ -19,17 +17,9 @@ const HeroSection = () => {
 
   const resumeUrl =
     rawResumeUrl === undefined ? DEFAULT_RESUME_URL : rawResumeUrl || '';
-  const resumeName =
-    rawResumeUrl === undefined
-      ? DEFAULT_RESUME_NAME
-      : docs?.resume_name?.en || 'Resume.pdf';
 
   const blankCvUrl =
     rawBlankCvUrl === undefined ? DEFAULT_BLANK_CV_URL : rawBlankCvUrl || '';
-  const blankCvName =
-    rawBlankCvUrl === undefined
-      ? DEFAULT_BLANK_CV_NAME
-      : docs?.blank_cv_name?.en || 'Blank_CV.pdf';
 
   return (
     <section className="hero-section" id="home">
@@ -64,13 +54,13 @@ const HeroSection = () => {
 
           <div className="hero-actions">
             {resumeUrl && (
-              <a href={resumeUrl} download={resumeName} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              <a href={resumeUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
                 <Download size={18} />
                 <span>{t('about.downloadResume').replace('Download ', '')}</span>
               </a>
             )}
             {blankCvUrl && (
-              <a href={blankCvUrl} download={blankCvName} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
+              <a href={blankCvUrl} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
                 <Download size={18} />
                 <span>{t('about.downloadCV').replace('Download ', '').replace('BCV', 'Blind CV')}</span>
               </a>

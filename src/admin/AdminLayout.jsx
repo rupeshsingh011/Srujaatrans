@@ -19,7 +19,8 @@ import {
   ExternalLink,
   Settings,
   CreditCard,
-  FileText
+  FileText,
+  FileCheck
 } from 'lucide-react';
 import './Admin.css';
 
@@ -38,6 +39,7 @@ const NAV_ITEMS = [
   { to: '/admin/footer', label: 'Footer & Contact', icon: PanelBottom },
   { to: '/admin/navbar', label: 'Navbar', icon: Navigation },
   { to: '/admin/resume-cv', label: 'Resume & CV Management', icon: FileText },
+  { to: '/admin/terms', label: 'Terms & Conditions', icon: FileCheck },
   { to: '/admin/payment', label: 'Payment', icon: CreditCard },
 ];
 

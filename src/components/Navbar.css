@@ -23,12 +23,21 @@
   align-items: center;
 }
 
+.brand {
+  display: inline-flex;
+  align-items: center;
+}
+
 .logo {
   height: 80px;
   width: auto;
   display: block;
-  margin-left: 0;
-  transition: height 0.35s ease;
+  margin-left: -15px;
+  transition: height 0.35s ease, transform 0.25s ease;
+}
+
+.brand:hover .logo {
+  transform: scale(1.25);
 }
 
 .navbar.scrolled .logo {

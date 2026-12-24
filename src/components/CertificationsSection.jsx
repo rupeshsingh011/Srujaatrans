@@ -5,10 +5,12 @@ import { useContent, useSiteContent } from '../context/SiteContentContext.jsx';
 import './CertificationsSection.css';
 
 const deTranslations = {
-  "CTP": "CTP",
+  "CTP": "Global Translation Institute",
+  "Global Translation Institute": "Global Translation Institute",
   "ISTBQ Certified": "ISTQB-zertifiziert",
   "ISTQB Certified": "ISTQB-zertifiziert",
-  "Certified Pro Network": "Zertifiziertes Pro-Netzwerk",
+  "Certified Pro Network": "ProZ-Zertifikat",
+  "Proz Certificate": "ProZ-Zertifikat",
   "AI Essentials for Project Managers": "KI-Grundlagen für Projektmanager",
   "AI for Business Operations": "KI für Geschäftsabläufe",
   "AI Mastery Certificate Program": "KI-Mastery-Zertifikatsprogramm",
@@ -56,10 +58,10 @@ const CertificationsSection = () => {
         <div className="certifications-right">
           <div className="certifications-grid">
             {[
-              { _id: 'custom-ctp', line1: 'CTP', line2: '', image: '/CTP.png', color: '#ff6b6b' },
+              { _id: 'custom-ctp', line1: 'Global Translation Institute', line2: '', image: '/CTP.png', color: '#ff6b6b' },
               { _id: 'custom-istqb', line1: 'ISTBQ Certified', line2: '', image: '/ISTQB Certificate.jpg', color: '#4a90e2' },
-              { _id: 'custom-proz', line1: 'Certified Pro Network', line2: '', image: '/Proz PRO Network.jpg', color: '#5cb85c' },
-              ...lists.certifications.filter(c => !['CTP', 'ISTBQ Certified', 'Certified Pro Network', 'ISTQB Certified'].includes(c.line1))
+              { _id: 'custom-proz', line1: 'Proz Certificate', line2: '', image: '/Proz PRO Network.jpg', color: '#5cb85c' },
+              ...lists.certifications.filter(c => !['CTP', 'Global Translation Institute', 'ISTBQ Certified', 'Certified Pro Network', 'Proz Certificate', 'ISTQB Certified'].includes(c.line1))
             ].map((cert) => (
               <div
                 className="cert-card-bar"
