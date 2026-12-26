@@ -10,11 +10,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'https://srujaatrans-server.onrender.com',
+        target: 'https://srujaatrans.onrender.com',
         changeOrigin: true,
       },
       '/uploads': {
-        target: 'https://srujaatrans-server.onrender.com',
+        target: 'https://srujaatrans.onrender.com',
         changeOrigin: true,
       },
     },
