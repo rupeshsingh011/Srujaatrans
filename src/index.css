@@ -44,7 +44,7 @@
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -57,7 +57,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-size: 1rem;
-  overflow-x: hidden;
+  overflow-x: clip;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
