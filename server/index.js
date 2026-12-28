@@ -51,9 +51,10 @@ app.use(cors());
 app.use(express.json({ limit: '5mb' }));
 app.use('/uploads', express.static(UPLOAD_DIR));
 
-app.get('/', (req, res) => {
+const sendHealth = (req, res) => {
   res.json({ status: 'ok', message: 'Srujaatrans API is running' });
-});
+};
+app.get('/api/health', sendHealth);
 
 // MongoDB Connection
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -129,6 +130,27 @@ app.use('/api/reviews', makeListRouter(Review));
 app.use('/api/work-items', makeListRouter(WorkItem));
 app.use('/api/certifications', makeListRouter(Certification));
 app.use('/api/skills', makeListRouter(Skill));
+
+// Unknown API/upload paths must 404 rather than fall through to the frontend.
+app.use(['/api', '/uploads'], (req, res) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+// On AWS this server also serves the built frontend (`npm run build` in the
+// repo root creates dist/). On Render only server/ is deployed and Vercel hosts
+// the frontend, so without a build "/" stays a plain health check.
+const FRONTEND_DIR = path.resolve(process.env.FRONTEND_DIR || path.join(__dirname, '..', 'dist'));
+if (fs.existsSync(path.join(FRONTEND_DIR, 'index.html'))) {
+  app.use(express.static(FRONTEND_DIR));
+  app.use('/assets', (req, res) => res.status(404).end());
+  // React Router paths such as /admin
+  app.get('/{*path}', (req, res) => {
+    res.sendFile('index.html', { root: FRONTEND_DIR });
+  });
+} else {
+  console.warn(`No frontend build found in ${FRONTEND_DIR}. Serving the API only.`);
+  app.get('/', sendHealth);
+}
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
